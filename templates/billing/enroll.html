@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Course enrollment{% endblock %}
+{% block body %}
+<section>
+  <p>Tracefield / Enrollment</p>
+  <h1>Digital forensics course</h1><p class="lead">One purchase includes 20 lessons, three level tests, evidence labs, flashcards and the source notebook. AI requests use your own provider key.</p><p><a href="/lesson/1">Try the first lesson free →</a></p>
+  {% if paid %}
+    <p role="status">You’re enrolled. Your course is ready.</p>
+    <a class="button" href="/my-course">Open my course</a>
+  {% elif blocked %}
+    <p>Access is paused because this payment was refunded or disputed. Contact the course operator about your purchase.</p>
+  {% elif not buyer %}
+    <p>Sign in to the account you want to use for the course.</p>
+    <a class="button" href="/account/register">Create an account</a> <a href="/account/login">Sign in</a>
+  {% elif returned %}
+    <p role="status">Waiting for payment confirmation. You don’t need to pay again.</p>
+    <a href="{{ url_for('billing.enroll') }}?returned=1">Check enrollment status</a>
+  {% elif ready %}
+    <p>One payment enrolls <strong>{{ buyer['email'] }}</strong>. Review the price on Stripe before you pay.</p>
+    <form method="post" action="{{ url_for('billing.checkout') }}">
+      <input type="hidden" name="csrf" value="{{ session['csrf'] }}">
+      <button type="submit">Continue to Stripe Checkout</button>
+    </form>
+  {% else %}
+    <p>Checkout is currently unavailable. Please check back later.</p>
+  {% endif %}
+</section>
+{% endblock %}

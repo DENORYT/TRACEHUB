@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% block title %}My course{% endblock %}{% block body %}
+<div class="eyeline">STUDENT WORKSPACE / ENROLLED</div><h1>My course</h1>
+<p class="lead">Your progress follows your account. Resume a lesson, take its section test, or finish a practical.</p>
+{% for stage in stages %}<section class="paper group"><div class="eyeline">PART 0{{stage.part}}</div><h2>{{stage.name}}</h2><p>{{stage.done}} / {{stage.total}} lesson checkpoints · Test {{'passed' if stage.exam else 'not passed yet'}} · Practical {{'submitted' if stage.report else 'not submitted yet'}}</p><progress value="{{stage.done}}" max="{{stage.total}}" aria-label="{{stage.name}} lessons passed"></progress><p>{% if stage.resume %}<a class="button" href="/lesson/{{stage.resume}}">Resume lesson {{stage.resume}}</a> {% endif %}<a class="button secondary" href="/part/{{stage.part}}/test">Section test</a> <a class="button secondary" href="/practical/{{stage.part}}/0">Practical</a></p></section>{% endfor %}
+{% endblock %}

@@ -1,0 +1,42 @@
+services:
+  course:
+    build: .
+    restart: unless-stopped
+    init: true
+    environment:
+      TRACEFIELD_ENV: production
+      TRACEFIELD_PUBLIC_URL: https://${TRACEFIELD_DOMAIN:?set a public domain}
+      TRACEFIELD_SECRET_KEY: ${TRACEFIELD_SECRET_KEY:?set a strong random session signing key}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:?set the Stripe API secret}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:?set the webhook signing secret}
+      STRIPE_PRICE_ID: ${STRIPE_PRICE_ID:?set the one-time Stripe Price ID}
+    volumes:
+      - course-data:/var/lib/tracefield
+    networks: [private]
+    read_only: true
+    tmpfs: [/tmp]
+    mem_limit: 1g
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    healthcheck:
+      test: [CMD, python, -c, "import http.client,os,urllib.parse; c=http.client.HTTPConnection('127.0.0.1',8174,timeout=4); c.request('GET','/healthz',headers={'Host':urllib.parse.urlsplit(os.environ['TRACEFIELD_PUBLIC_URL']).netloc}); assert c.getresponse().status==200"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  edge:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      TRACEFIELD_DOMAIN: ${TRACEFIELD_DOMAIN}
+    ports: ["80:80", "443:443"]
+    networks: [private]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - tls-data:/data
+      - edge-config:/config
+networks:
+  private: {}
+volumes:
+  course-data: {}
+  tls-data: {}
+  edge-config: {}

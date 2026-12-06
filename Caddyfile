@@ -1,0 +1,7 @@
+{$TRACEFIELD_DOMAIN} {
+    encode zstd gzip
+    request_body {
+        max_size 8MB
+    }
+    reverse_proxy course:8174
+}

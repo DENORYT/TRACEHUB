@@ -1,0 +1,14 @@
+.venv/
+instance/
+__pycache__/
+.env
+.env.*
+!.env.example
+backups/
+
+pages-dist/
+.wrangler/
+.dev.vars*
+*.db
+*.db-wal
+*.db-shm

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Account{% endblock %}
+{% block body %}
+<div class="eyeline">FIELD DESK / ACCOUNT</div>
+<h1>Your account</h1>
+{% if current_user %}
+<p class="lead">Signed in as <strong>{{ current_user.email }}</strong>.</p>
+<p>Sign in on another browser to return to this workspace.</p>
+<p><a class="button" href="/enroll">Manage course access</a></p><form method="post" action="{{ url_for('auth.logout') }}">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <button>Sign out of this browser</button>
+</form>
+{% else %}
+<p class="lead">You’re using a guest workspace. Create an account to keep your current work and open it on another device.</p>
+<p><a href="{{ url_for('auth.register') }}">Create an account</a></p>
+<p>Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a> · <a href="{{ url_for('auth.recover') }}">Recover access</a></p>
+{% endif %}
+{% endblock %}

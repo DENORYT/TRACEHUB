@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% set heading = {'register': 'Create an account', 'login': 'Sign in', 'recover': 'Reset your password'}[mode] %}
+{% block title %}{{ heading }}{% endblock %}
+{% block body %}
+<div class="eyeline">FIELD DESK / ACCOUNT</div>
+<h1>{{ heading }}</h1>
+<p class="lead">{% if mode == 'register' %}Your current browser workspace will become your account workspace.
+{% elif mode == 'login' %}Sign in to open your saved workspace. Guest work in this browser won’t be merged into it.
+{% else %}Enter the recovery code you saved. Resetting your password signs out every browser and replaces the code.{% endif %}</p>
+<form method="post" class="paper">
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <label>Email address<input type="email" name="email" maxlength="254" autocomplete="username" required></label>
+  {% if mode == 'recover' %}<label>Recovery code<input type="password" name="code" autocomplete="off" required></label>{% endif %}
+  <label>{% if mode == 'recover' %}New password{% else %}Password{% endif %}{% if mode != 'login' %} (12–256 characters){% endif %}
+    <input type="password" name="password" maxlength="256" {% if mode == 'login' %}autocomplete="current-password"{% else %}autocomplete="new-password" minlength="12"{% endif %} required>
+  </label>
+  <button>{{ heading }}</button>
+</form>
+{% if mode == 'login' %}<p><a href="{{ url_for('auth.recover') }}">Forgot your password?</a></p>{% endif %}
+<p><a href="{{ url_for('auth.account') }}">Back to account</a></p>
+{% endblock %}

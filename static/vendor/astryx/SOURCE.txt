@@ -1,0 +1,2 @@
+@astryxdesign/theme-neutral 0.7.19
+https://registry.npmjs.org/@astryxdesign/theme-neutral/-/theme-neutral-0.7.19.tgz

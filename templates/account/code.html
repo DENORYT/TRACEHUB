@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Save your recovery code{% endblock %}
+{% block body %}
+<div class="eyeline">FIELD DESK / ACCOUNT</div>
+<h1>Save your recovery code</h1>
+<p class="lead">You’re signed in. Store this single-use code in your password manager before leaving this page.</p>
+<p class="paper"><code>{{ code }}</code></p>
+<p>This code and your email address can reset your password. Keep it private. There’s no reset email, and the code won’t be shown again.</p>
+<p><a href="{{ url_for('auth.account') }}">I’ve saved my code · Continue</a></p>
+{% endblock %}
